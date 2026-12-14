@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797245934456,
+      "tag": "0000_contact_submissions_and_admin_roles",
+      "breakpoints": true
+    }
+  ]
+}

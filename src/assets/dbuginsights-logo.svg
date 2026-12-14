@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 320" width="510" height="320" role="img" aria-label="DBugInsights logo">
+  <!-- Lime green circle on the left (no outer border, transparent background) -->
+  <circle cx="175" cy="160" r="140" fill="#a2e627" />
+  <!-- Stacked brand typography starting inside the circle and extending right -->
+  <text
+    x="148"
+    y="176"
+    fill="#181b18"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="112"
+    font-weight="800"
+    letter-spacing="-2"
+  >DBug</text>
+  <text
+    x="149"
+    y="236"
+    fill="#181b18"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="68"
+    font-weight="600"
+    letter-spacing="-1"
+  >Insights</text>
+  <!-- Black cursor arrow overlapping the bottom-left edge of the circle -->
+  <polygon
+    points="128,194 38,218 68,238 22,284 38,300 84,254 104,284"
+    fill="#181b18"
+    stroke="#181b18"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+</svg>
