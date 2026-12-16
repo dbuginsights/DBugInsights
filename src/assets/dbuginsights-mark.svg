@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="DBugInsights mark">
+  <!-- Lime circle centered slightly upper-right -->
+  <circle cx="86" cy="74" r="60" fill="#a2e627" />
+  <!-- Stacked DBug / Insights -->
+  <text
+    x="92"
+    y="74"
+    text-anchor="middle"
+    fill="#181b18"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="34"
+    font-weight="800"
+    letter-spacing="-0.8"
+  >DBug</text>
+  <text
+    x="92"
+    y="98"
+    text-anchor="middle"
+    fill="#181b18"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="20"
+    font-weight="600"
+    letter-spacing="-0.3"
+  >Insights</text>
+  <!-- Cursor arrow at bottom-left -->
+  <polygon
+    points="58,94 22,104 34,113 18,129 25,136 41,120 50,132"
+    fill="#181b18"
+    stroke="#181b18"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+</svg>
