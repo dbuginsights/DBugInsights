@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { ChoosePlanButton, PlanCard } from "@/components/site/PlanCard";
 import { TermsList } from "@/components/site/TermsList";
+import { Tilt3D } from "@/components/site/Tilt3D";
+import { useScroll3DReveal } from "@/lib/motion";
 import { buildPageHead, plansCatalogJsonLd } from "@/lib/seo";
 import { combos, formatPrice, socialPlans, websitePlans } from "@/lib/site";
 
@@ -35,9 +38,17 @@ function PlansPage() {
   const firstWebsite = websitePlans[0];
   const firstSocial = socialPlans[0];
   const firstCombo = combos[0];
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useScroll3DReveal(pageRef, [
+    { trigger: "[data-websites-grid]", items: "[data-website-card]", stagger: 0.08 },
+    { trigger: "[data-social-grid]", items: "[data-social-card]", stagger: 0.08 },
+    { trigger: "[data-combos-grid]", items: "[data-combo-card]", stagger: 0.07 },
+    { trigger: "[data-terms-wrap]", items: "[data-terms-card]" },
+  ]);
 
   return (
-    <>
+    <div ref={pageRef}>
       <PageHero
         eyebrow="Plans"
         title="Simple plans. Clear prices."
@@ -62,40 +73,52 @@ function PlansPage() {
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6">
         <section>
           <SectionHeading title="Websites" note="One-time payment" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-websites-grid className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {websitePlans.map((p) => (
-              <PlanCard key={p.id} plan={p} />
+              <div key={p.id} data-website-card className="h-full">
+                <PlanCard plan={p} />
+              </div>
             ))}
           </div>
         </section>
 
         <section>
           <SectionHeading title="Social Media" note="30 days" />
-          <div className="grid gap-6 md:grid-cols-2">
+          <div data-social-grid className="grid gap-6 md:grid-cols-2">
             {socialPlans.map((p) => (
-              <PlanCard key={p.id} plan={p} />
+              <div key={p.id} data-social-card className="h-full">
+                <PlanCard plan={p} />
+              </div>
             ))}
           </div>
         </section>
 
         <section>
           <SectionHeading title="Combos" note="Website + 1 month social" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-combos-grid className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {combos.map((c) => (
-              <article key={c.id} className="group card-hover flex flex-col rounded-3xl border-2 border-ink bg-card p-6 shadow-hard hover:bg-secondary/40">
-                <h3 className="text-xl font-extrabold">{c.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {c.website} + 1 month Social Media {c.social}
-                </p>
-                <p className="mt-4 flex-1 origin-left font-display text-4xl font-extrabold transition-transform duration-200 group-hover:scale-[1.03]">{formatPrice(c.price)}</p>
-                <ChoosePlanButton name={c.name} priceLabel={formatPrice(c.price)} className="mt-6" />
-              </article>
+              <div key={c.id} data-combo-card className="h-full">
+                <Tilt3D maxTilt={4} className="h-full">
+                  <article className="group card-hover flex h-full flex-col rounded-3xl border-2 border-ink bg-card p-6 shadow-hard hover:bg-secondary/40">
+                    <h3 className="text-xl font-extrabold">{c.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {c.website} + 1 month Social Media {c.social}
+                    </p>
+                    <p className="mt-4 flex-1 origin-left font-display text-4xl font-extrabold transition-transform duration-200 group-hover:scale-[1.03]">{formatPrice(c.price)}</p>
+                    <ChoosePlanButton name={c.name} priceLabel={formatPrice(c.price)} className="mt-6" />
+                  </article>
+                </Tilt3D>
+              </div>
             ))}
           </div>
         </section>
 
-        <TermsList />
+        <div data-terms-wrap>
+          <div data-terms-card>
+            <TermsList />
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -1,4 +1,8 @@
-import { type PointerEvent, type ReactNode, useEffect, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
+
+gsap.registerPlugin(useGSAP);
 
 export interface HeroHighlight {
   label: string;
@@ -24,11 +28,9 @@ function PageHeroCard({
   const [rippleKey, setRippleKey] = useState(0);
   const [activeRow, setActiveRow] = useState(-1);
   const [typedCount, setTypedCount] = useState(0);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number; active: boolean }>({
-    rx: 0,
-    ry: 0,
-    active: false,
-  });
+  const outerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const quickTiltRef = useRef<{ rx: gsap.QuickToFunc; ry: gsap.QuickToFunc } | null>(null);
 
   const highlightsKey = `${animateKey}|${highlights.map((h) => `${h.label}:${h.value}`).join("|")}`;
 
@@ -92,27 +94,49 @@ function PageHeroCard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [highlightsKey]);
 
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    gsap.set(stage, { rotationX: 2, rotationY: -4 });
+    if (!canHover || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      quickTiltRef.current = {
+        rx: gsap.quickTo(stage, "rotationX", { duration: 0.45, ease: "power3.out" }),
+        ry: gsap.quickTo(stage, "rotationY", { duration: 0.45, ease: "power3.out" }),
+      };
+    }, outerRef);
+
+    return () => {
+      quickTiltRef.current = null;
+      ctx.revert();
+    };
+  }, []);
+
   function handlePointerMove(e: PointerEvent<HTMLDivElement>) {
+    const q = quickTiltRef.current;
+    if (!q) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 12, ry: x * 14, active: true });
+    q.rx(-y * 12);
+    q.ry(x * 14);
   }
 
   function handlePointerLeave() {
-    setTilt({ rx: 0, ry: 0, active: false });
+    const q = quickTiltRef.current;
+    if (!q) return;
+    q.rx(2);
+    q.ry(-4);
   }
-
-  const stageTransform = tilt.active
-    ? `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`
-    : cursorPhase === "hover"
-      ? "rotateX(5deg) rotateY(-6deg)"
-      : cursorPhase === "click"
-        ? "rotateX(2deg) rotateY(-2deg) scale(0.985)"
-        : "rotateX(2deg) rotateY(-4deg)";
 
   return (
     <div
+      ref={outerRef}
       aria-hidden="true"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -120,10 +144,10 @@ function PageHeroCard({
       style={{ perspective: "1000px" }}
     >
       <div
-        className="relative transition-transform duration-300 ease-out"
+        ref={stageRef}
+        className="relative will-change-transform"
         style={{
           transformStyle: "preserve-3d",
-          transform: stageTransform,
         }}
       >
         {/* 3D extruded dark backing card */}
@@ -236,8 +260,28 @@ function PageHeroCard({
 }
 
 export function PageHero({ eyebrow, title, highlights, children }: PageHeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-page-hero-stagger]", {
+          y: 18,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        });
+      });
+    },
+    { scope: heroRef },
+  );
+
   return (
     <section
+      ref={heroRef}
       className="relative overflow-hidden border-b-2 border-ink bg-secondary"
       style={{
         backgroundImage:
@@ -247,14 +291,23 @@ export function PageHero({ eyebrow, title, highlights, children }: PageHeroProps
     >
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-[1.25fr_minmax(280px,360px)]">
         <div>
-          <p className="inline-block rounded-full border-2 border-ink bg-primary px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0_0_var(--ink)] transition-transform duration-200 hover:-translate-y-0.5">
+          <p
+            data-page-hero-stagger
+            className="inline-block rounded-full border-2 border-ink bg-primary px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0_0_var(--ink)] transition-transform duration-200 hover:-translate-y-0.5"
+          >
             {eyebrow}
           </p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.04] sm:text-6xl">
+          <h1
+            data-page-hero-stagger
+            className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.04] sm:text-6xl"
+          >
             {title}
           </h1>
           {children && (
-            <div className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+            <div
+              data-page-hero-stagger
+              className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg"
+            >
               {children}
             </div>
           )}

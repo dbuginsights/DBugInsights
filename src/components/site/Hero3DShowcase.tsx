@@ -1,4 +1,5 @@
-import { type CSSProperties, type PointerEvent, useEffect, useState } from "react";
+import gsap from "gsap";
+import { type CSSProperties, type PointerEvent, useEffect, useRef, useState } from "react";
 import { formatPrice, socialPlans, websitePlans } from "@/lib/site";
 
 type Phase = "preclick" | "clicking" | "typing-web" | "typing-social" | "settled";
@@ -17,11 +18,8 @@ export function Hero3DShowcase() {
   const [socialChars, setSocialChars] = useState(0);
   const [rippleKey, setRippleKey] = useState(0);
   const [runId, setRunId] = useState(0);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number; active: boolean }>({
-    rx: 0,
-    ry: 0,
-    active: false,
-  });
+  const stageRef = useRef<HTMLDivElement>(null);
+  const quickTiltRef = useRef<{ rx: gsap.QuickToFunc; ry: gsap.QuickToFunc } | null>(null);
 
   useEffect(() => {
     const reducedMotion =
@@ -79,24 +77,47 @@ export function Hero3DShowcase() {
   const showSocialCard = phase === "typing-social" || phase === "settled";
   const isClicking = phase === "clicking";
 
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!canHover || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      quickTiltRef.current = {
+        rx: gsap.quickTo(stage, "rotationX", { duration: 0.5, ease: "power3.out" }),
+        ry: gsap.quickTo(stage, "rotationY", { duration: 0.5, ease: "power3.out" }),
+      };
+    }, stageRef);
+
+    return () => {
+      quickTiltRef.current = null;
+      ctx.revert();
+    };
+  }, []);
+
   function handlePointerMove(e: PointerEvent<HTMLButtonElement>) {
+    const q = quickTiltRef.current;
+    if (!q) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 16, ry: x * 18, active: true });
+    q.rx(-y * 16);
+    q.ry(x * 18);
   }
 
   function handlePointerLeave() {
-    setTilt({ rx: 0, ry: 0, active: false });
+    const q = quickTiltRef.current;
+    if (!q) return;
+    q.rx(0);
+    q.ry(0);
   }
 
   function handleReplay() {
     setRunId((id) => id + 1);
   }
-
-  const stageTransform = tilt.active
-    ? `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`
-    : undefined;
 
   return (
     <button
@@ -110,12 +131,12 @@ export function Hero3DShowcase() {
       style={{ perspective: "1000px" }}
     >
       <div
+        ref={stageRef}
         aria-hidden="true"
-        className="relative size-full transition-transform duration-200 ease-out"
+        className="relative size-full will-change-transform"
         style={{
           transformStyle: "preserve-3d",
-          transform: stageTransform,
-          animation: tilt.active ? "none" : "hero-float 6s ease-in-out infinite",
+          animation: "hero-float 6s ease-in-out infinite",
         }}
       >
         {/* 3D extruded dark rim behind the lime disc */}

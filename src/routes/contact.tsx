@@ -2,12 +2,14 @@ import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Phone } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
 import { PageHero } from "@/components/site/PageHero";
+import { Tilt3D } from "@/components/site/Tilt3D";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
+import { useScroll3DReveal } from "@/lib/motion";
 import { buildPageHead } from "@/lib/seo";
 import {
   INSTAGRAM_HANDLE,
@@ -49,6 +51,12 @@ function ContactPage() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useScroll3DReveal(pageRef, [
+    { trigger: "[data-contact-grid]", items: "[data-contact-card]", stagger: 0.08 },
+  ]);
+
   const submit = useServerFn(submitContact);
   const mutation = useMutation({
     mutationFn: submit,
@@ -87,7 +95,7 @@ function ContactPage() {
   }
 
   return (
-    <>
+    <div ref={pageRef}>
       <PageHero
         eyebrow="Contact"
         title="Let's talk."
@@ -100,8 +108,8 @@ function ContactPage() {
         Send us a message, call us, or chat on WhatsApp.
       </PageHero>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="card-hover rounded-3xl border-2 border-ink bg-card p-6 shadow-hard sm:p-8">
+      <div data-contact-grid className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <section data-contact-card className="card-hover rounded-3xl border-2 border-ink bg-card p-6 shadow-hard sm:p-8">
           {sent ? (
             <div role="status" className="py-8 text-center">
               <CheckCircle2 className="mx-auto size-14 rounded-full bg-primary p-2" />
@@ -162,29 +170,41 @@ function ContactPage() {
         </section>
 
         <aside className="space-y-4">
-          <a href={`tel:${PHONE_TEL}`} className="group card-hover grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border-2 border-ink bg-card p-5 shadow-hard hover:bg-secondary/40">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-primary transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"><Phone className="size-6" /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold text-muted-foreground">Call</span>
-              <span className="block text-xl font-extrabold">{PHONE_DISPLAY}</span>
-            </span>
-          </a>
-          <a href={WHATSAPP_CHAT_LINK} target="_blank" rel="noopener noreferrer" className="group card-hover grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border-2 border-ink bg-card p-5 shadow-hard hover:bg-secondary/40">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"><WhatsAppIcon className="size-6" /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold text-muted-foreground">WhatsApp</span>
-              <span className="block text-xl font-extrabold">Chat with us</span>
-            </span>
-          </a>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="group card-hover-lime grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border-2 border-ink bg-ink p-5 text-ink-foreground shadow-hard-lime">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"><InstagramIcon className="size-6" /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold text-primary">Instagram</span>
-              <span className="block truncate text-xl font-extrabold">{INSTAGRAM_HANDLE}</span>
-            </span>
-          </a>
+          <div data-contact-card>
+            <Tilt3D maxTilt={4.5}>
+              <a href={`tel:${PHONE_TEL}`} className="group card-hover grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border-2 border-ink bg-card p-5 shadow-hard hover:bg-secondary/40">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-primary transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"><Phone className="size-6" /></span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-muted-foreground">Call</span>
+                  <span className="block text-xl font-extrabold">{PHONE_DISPLAY}</span>
+                </span>
+              </a>
+            </Tilt3D>
+          </div>
+          <div data-contact-card>
+            <Tilt3D maxTilt={4.5}>
+              <a href={WHATSAPP_CHAT_LINK} target="_blank" rel="noopener noreferrer" className="group card-hover grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border-2 border-ink bg-card p-5 shadow-hard hover:bg-secondary/40">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"><WhatsAppIcon className="size-6" /></span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-muted-foreground">WhatsApp</span>
+                  <span className="block text-xl font-extrabold">Chat with us</span>
+                </span>
+              </a>
+            </Tilt3D>
+          </div>
+          <div data-contact-card>
+            <Tilt3D maxTilt={4.5}>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="group card-hover-lime grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border-2 border-ink bg-ink p-5 text-ink-foreground shadow-hard-lime">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"><InstagramIcon className="size-6" /></span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-primary">Instagram</span>
+                  <span className="block truncate text-xl font-extrabold">{INSTAGRAM_HANDLE}</span>
+                </span>
+              </a>
+            </Tilt3D>
+          </div>
         </aside>
       </div>
-    </>
+    </div>
   );
 }

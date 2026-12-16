@@ -1,11 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useRef } from "react";
 import { PageHero } from "@/components/site/PageHero";
+import { Tilt3D } from "@/components/site/Tilt3D";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useScroll3DReveal } from "@/lib/motion";
 import { buildPageHead } from "@/lib/seo";
 import { SITE_URL, processSteps } from "@/lib/site";
 
@@ -87,8 +90,15 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useScroll3DReveal(pageRef, [
+    { trigger: "[data-about-intro]", items: "[data-about-card]", stagger: 0.1 },
+    { trigger: "[data-about-faqs]", items: "[data-about-faq-box]" },
+  ]);
+
   return (
-    <>
+    <div ref={pageRef}>
       <PageHero
         eyebrow="About"
         title="About DBugInsights."
@@ -102,54 +112,64 @@ function AboutPage() {
       </PageHero>
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-16 sm:px-6">
-        <section className="grid gap-8 lg:grid-cols-2">
-          <div className="card-hover rounded-3xl border-2 border-ink bg-card p-6 shadow-hard sm:p-8">
-            <h2 className="text-3xl font-extrabold sm:text-4xl">What we do</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              DBugInsights offers three website plans and two social media packs, with fixed prices
-              that you can see before you start. You can also combine a website with 1 month of
-              social media.
-            </p>
-            <p className="mt-4 text-lg text-muted-foreground">
-              We keep things simple: you choose a plan, we talk about what you need, and we build it.
-            </p>
-            <Link to="/plans" className="btn btn-lime mt-6">
-              See Plans
-            </Link>
+        <section data-about-intro className="grid gap-8 lg:grid-cols-2">
+          <div data-about-card className="h-full">
+            <Tilt3D maxTilt={3.5} className="h-full">
+              <div className="card-hover h-full rounded-3xl border-2 border-ink bg-card p-6 shadow-hard sm:p-8">
+                <h2 className="text-3xl font-extrabold sm:text-4xl">What we do</h2>
+                <p className="mt-4 text-lg text-muted-foreground">
+                  DBugInsights offers three website plans and two social media packs, with fixed prices
+                  that you can see before you start. You can also combine a website with 1 month of
+                  social media.
+                </p>
+                <p className="mt-4 text-lg text-muted-foreground">
+                  We keep things simple: you choose a plan, we talk about what you need, and we build it.
+                </p>
+                <Link to="/plans" className="btn btn-lime mt-6">
+                  See Plans
+                </Link>
+              </div>
+            </Tilt3D>
           </div>
-          <div className="card-hover-lime rounded-3xl border-2 border-ink bg-ink p-6 text-ink-foreground shadow-hard-lime sm:p-8">
-            <h2 className="text-2xl font-extrabold">Our process</h2>
-            <ol className="mt-5 space-y-2">
-              {processSteps.map((s, i) => (
-                <li
-                  key={s.title}
-                  className="group -mx-2 grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-xl px-2 py-2 transition-colors duration-200 hover:bg-ink-foreground/10"
-                >
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-extrabold text-primary-foreground transition-transform duration-200 group-hover:scale-110">
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="font-bold">{s.title}.</span>{" "}
-                    <span className="text-ink-foreground/80">{s.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+          <div data-about-card className="h-full">
+            <Tilt3D maxTilt={3.5} className="h-full">
+              <div className="card-hover-lime h-full rounded-3xl border-2 border-ink bg-ink p-6 text-ink-foreground shadow-hard-lime sm:p-8">
+                <h2 className="text-2xl font-extrabold">Our process</h2>
+                <ol className="mt-5 space-y-2">
+                  {processSteps.map((s, i) => (
+                    <li
+                      key={s.title}
+                      className="group -mx-2 grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-xl px-2 py-2 transition-colors duration-200 hover:bg-ink-foreground/10"
+                    >
+                      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-extrabold text-primary-foreground transition-transform duration-200 group-hover:scale-110">
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="font-bold">{s.title}.</span>{" "}
+                        <span className="text-ink-foreground/80">{s.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Tilt3D>
           </div>
         </section>
 
-        <section>
+        <section data-about-faqs>
           <h2 className="text-3xl font-extrabold sm:text-4xl">FAQs</h2>
-          <Accordion type="single" collapsible className="card-hover mt-6 rounded-3xl border-2 border-ink bg-card px-5 shadow-hard sm:px-7">
-            {faqs.map((f, i) => (
-              <AccordionItem key={f.q} value={`faq-${i}`} className="border-ink/20">
-                <AccordionTrigger className="-mx-2 rounded-xl px-2 text-left text-base font-bold transition-colors hover:bg-secondary/60 hover:no-underline sm:text-lg">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div data-about-faq-box>
+            <Accordion type="single" collapsible className="card-hover mt-6 rounded-3xl border-2 border-ink bg-card px-5 shadow-hard sm:px-7">
+              {faqs.map((f, i) => (
+                <AccordionItem key={f.q} value={`faq-${i}`} className="border-ink/20">
+                  <AccordionTrigger className="-mx-2 rounded-xl px-2 text-left text-base font-bold transition-colors hover:bg-secondary/60 hover:no-underline sm:text-lg">{f.q}</AccordionTrigger>
+                  <AccordionContent className="text-base text-muted-foreground">{f.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </section>
       </div>
-    </>
+    </div>
   );
 }
