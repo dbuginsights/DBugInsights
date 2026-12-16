@@ -6,7 +6,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { processSteps } from "@/lib/site";
+import { buildPageHead } from "@/lib/seo";
+import { SITE_URL, processSteps } from "@/lib/site";
 
 const title = "About and FAQs | DBugInsights";
 const description =
@@ -56,19 +57,22 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
+  head: () =>
+    buildPageHead({
+      path: "/about",
+      title,
+      description,
+      keywords:
+        "About DBugInsights, website pricing FAQ, ecommerce store features, social media pack details, revisions policy",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: title,
+          url: `${SITE_URL}/about`,
+          mainEntity: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: faqs.map((f) => ({
@@ -76,10 +80,9 @@ export const Route = createFileRoute("/about")({
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },
           })),
-        }),
-      },
-    ],
-  }),
+        },
+      ],
+    }),
   component: AboutPage,
 });
 

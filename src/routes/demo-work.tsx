@@ -7,24 +7,11 @@ import flowraLogo from "@/assets/demos/flowra-art.svg";
 import lunchbagLogo from "@/assets/demos/lunchbag.png";
 import mkLogo from "@/assets/demos/mk-enterprises.png";
 import { PageHero } from "@/components/site/PageHero";
+import { buildPageHead, demoWorkJsonLd } from "@/lib/seo";
 
-const title = "Demo Work | DBugInsights";
+const title = "Demo Work & Live Portfolio | DBugInsights";
 const description =
-  "Live websites and projects built by DBugInsights. Click any box to visit the website.";
-
-export const Route = createFileRoute("/demo-work")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: DemoWorkPage,
-});
+  "Explore live websites and e-commerce stores built by DBugInsights across consultancy, Ayurveda, festive gifting, food delivery, and handmade art.";
 
 interface DemoProject {
   name: string;
@@ -78,6 +65,19 @@ const demos: DemoProject[] = [
     circleBg: "bg-cyan-50",
   },
 ];
+
+export const Route = createFileRoute("/demo-work")({
+  head: () =>
+    buildPageHead({
+      path: "/demo-work",
+      title,
+      description,
+      keywords:
+        "DBugInsights portfolio, live website projects India, ecommerce portfolio, Cerebral Compass, MK Enterprises, Carnival Celebrations, LunchBag, Flowra Art",
+      jsonLd: demoWorkJsonLd(demos),
+    }),
+  component: DemoWorkPage,
+});
 
 function DemoWorkPage() {
   return (

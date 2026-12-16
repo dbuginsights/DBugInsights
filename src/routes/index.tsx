@@ -2,23 +2,53 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Layers, Monitor, Smartphone } from "lucide-react";
 import { Hero3DShowcase } from "@/components/site/Hero3DShowcase";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
+import { buildPageHead, howToJsonLd } from "@/lib/seo";
 import { WHATSAPP_CHAT_LINK, formatPrice, processSteps } from "@/lib/site";
 
-const title = "DBugInsights | Websites and Social Media for Your Business";
+const title = "DBugInsights | Website Development & Social Media Management India";
 const description =
-  "DBugInsights builds websites and manages social media. See our plans or chat with us on WhatsApp.";
+  "DBugInsights builds static, e-commerce, and custom websites from ₹5,999 and manages 30-day social media packs from ₹3,999/month. Transparent fixed prices.";
+
+const quickAnswers = [
+  {
+    q: "How much does a website cost at DBugInsights?",
+    a: `Static websites start at ${formatPrice(5999)}, Premium E-Commerce stores with UPI/card checkout cost ${formatPrice(14999)}, and custom Pro websites cost ${formatPrice(24999)} (one-time).`,
+  },
+  {
+    q: "What is included in Social Media Management packs?",
+    a: `30-day packs start at ${formatPrice(3999)}/month (10 static posts + 5 HQ reels) and ${formatPrice(5999)}/month (10 static posts + 10 HQ reels with strategy), with captions and hashtags.`,
+  },
+  {
+    q: "Do you offer Website + Social Media combos?",
+    a: `Yes. Combo packages bundle any website plan with 1 month of social media management, starting at ${formatPrice(9998)} up to ${formatPrice(30998)}.`,
+  },
+  {
+    q: "How do payments, revisions, and hosting work?",
+    a: `Payment is 50% advance and 50% before final delivery, with up to 2 minor revisions per design/page. Domain and hosting cost about ${formatPrice(1000)}–${formatPrice(5000)}/year extra.`,
+  },
+];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/",
+      title,
+      description,
+      keywords:
+        "DBugInsights, website development India, affordable ecommerce website, static website 5999, social media management India, website and social media packages",
+      jsonLd: [
+        howToJsonLd(),
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: quickAnswers.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        },
+      ],
+    }),
   component: Index,
 });
 
@@ -113,6 +143,23 @@ function Index() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-3xl font-extrabold sm:text-5xl">Quick answers</h2>
+          <Link to="/about" className="text-sm font-bold underline underline-offset-4 hover:text-foreground/70">
+            View all FAQs →
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {quickAnswers.map((item) => (
+            <article key={item.q} className="card-hover rounded-3xl border-2 border-ink bg-card p-6 shadow-hard hover:bg-secondary/40">
+              <h3 className="text-xl font-extrabold">{item.q}</h3>
+              <p className="mt-2 text-muted-foreground">{item.a}</p>
+            </article>
+          ))}
         </div>
       </section>
 

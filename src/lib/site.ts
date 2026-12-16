@@ -1,4 +1,5 @@
 export const SITE_NAME = "DBugInsights";
+export const SITE_URL = "https://www.dbuginsights.in";
 export const PHONE_DISPLAY = "+91 8820163300";
 export const PHONE_TEL = "+918820163300";
 export const WHATSAPP_NUMBER = "918820163300";

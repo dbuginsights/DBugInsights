@@ -8,30 +8,36 @@ import { PageHero } from "@/components/site/PageHero";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
+import { buildPageHead } from "@/lib/seo";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  SITE_URL,
   WHATSAPP_CHAT_LINK,
   planOptions,
 } from "@/lib/site";
 
-const title = "Contact | DBugInsights";
+const title = "Contact DBugInsights | Phone, WhatsApp & Inquiry Form";
 const description =
-  "Contact DBugInsights. Fill in the form, call +91 8820163300, chat on WhatsApp or message @dbuginsights on Instagram.";
+  "Contact DBugInsights to start your website or social media pack. Fill in the form, call +91 8820163300, chat on WhatsApp or message @dbuginsights on Instagram.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/contact",
+      title,
+      description,
+      keywords: "contact DBugInsights, website developer WhatsApp India, +91 8820163300, @dbuginsights",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        name: title,
+        url: `${SITE_URL}/contact`,
+        mainEntity: { "@id": `${SITE_URL}/#organization` },
+      },
+    }),
   component: ContactPage,
 });
 

@@ -2,23 +2,23 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { ChoosePlanButton, PlanCard } from "@/components/site/PlanCard";
 import { TermsList } from "@/components/site/TermsList";
+import { buildPageHead, plansCatalogJsonLd } from "@/lib/seo";
 import { combos, formatPrice, socialPlans, websitePlans } from "@/lib/site";
 
-const title = "Plans and Prices | DBugInsights";
+const title = "Plans and Prices | Website & Social Media Packages | DBugInsights";
 const description =
-  "Website plans from ₹5,999, social media packs from ₹3,999/month, and combo packages. Choose a plan on WhatsApp.";
+  "Website plans from ₹5,999 (Static, E-Commerce ₹14,999, Pro ₹24,999), social media packs from ₹3,999/month, and combo packages from ₹9,998. Choose a plan on WhatsApp.";
 
 export const Route = createFileRoute("/plans")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/plans",
+      title,
+      description,
+      keywords:
+        "website design pricing India, ecommerce website cost 14999, static website 5999, social media package 3999, DBugInsights plans",
+      jsonLd: plansCatalogJsonLd(),
+    }),
   component: PlansPage,
 });
 
