@@ -5,7 +5,6 @@
 ## Key Pages
 - [Home](https://www.dbuginsights.in/): Overview of website development, social media management, 4-step workflow, and starting prices.
 - [Plans & Pricing](https://www.dbuginsights.in/plans): Complete fixed-price breakdown for Websites (₹5,999–₹24,999), Social Media Packs (₹3,999–₹5,999/month), and Website + Social Media Combos (₹9,998–₹30,998).
-- [Demo Work](https://www.dbuginsights.in/demo-work): Live portfolio websites built by DBugInsights.
 - [About & FAQs](https://www.dbuginsights.in/about): Process details and direct answers on pricing, revisions, domain/hosting, and payment terms.
 - [Contact](https://www.dbuginsights.in/contact): Direct phone, WhatsApp, Instagram, and inquiry form.
 

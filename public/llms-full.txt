@@ -29,15 +29,7 @@ DBugInsights (https://www.dbuginsights.in/) builds websites and manages social m
 - **Payment Terms**: 50% advance, 50% before final delivery.
 - **Refund Policy**: No refund once the project has started.
 
-## 5. Live Websites Built by DBugInsights
-- **Cerebral Compass** (https://www.cerebralcompass.in/): Educational consultancy and admissions counselling platform.
-- **MK Enterprises** (https://www.mkenterprises.org/): Ayurvedic and herbal wellness e-commerce store.
-- **Carnival Celebrations** (https://carnivalcelebrations.vercel.app/): Luxury festive gifting e-commerce store.
-- **LunchBag** (https://www.lunchbag.in/): Pure veg homemade lunch delivery service in Hyderabad.
-- **Corporate Giftings** (https://corporate-giftings.vercel.app/): B2B corporate and Diwali gifting showcase.
-- **Flowra Art** (https://flowraart.in/): Handcrafted resin art studio showcase.
-
-## 6. Direct Contact
+## 5. Direct Contact
 - Call / WhatsApp: +91 8820163300
 - Instagram: @dbuginsights (https://www.instagram.com/dbuginsights)
 - Website: https://www.dbuginsights.in/

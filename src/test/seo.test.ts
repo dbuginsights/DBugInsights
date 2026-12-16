@@ -12,7 +12,7 @@ describe("SEO, AEO & GEO metadata", () => {
   it("builds normalized canonical URLs under the production domain", () => {
     expect(canonicalUrl("/")).toBe(`${SITE_URL}/`);
     expect(canonicalUrl("/plans")).toBe(`${SITE_URL}/plans`);
-    expect(canonicalUrl("demo-work/")).toBe(`${SITE_URL}/demo-work`);
+    expect(canonicalUrl("about/")).toBe(`${SITE_URL}/about`);
   });
 
   it("includes canonical, robots, og:url, and JSON-LD scripts in buildPageHead", () => {

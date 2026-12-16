@@ -155,25 +155,3 @@ export function plansCatalogJsonLd(): Record<string, unknown> {
     },
   };
 }
-
-export function demoWorkJsonLd(
-  projects: readonly { name: string; url: string; text: string }[],
-): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Demo Work | DBugInsights",
-    url: `${SITE_URL}/demo-work`,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: projects.map((p, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        name: p.name,
-        description: p.text,
-        url: p.url,
-      })),
-    },
-  };
-}

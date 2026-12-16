@@ -7,7 +7,6 @@ import { SITE_NAME } from "@/lib/site";
 const navItems = [
   { to: "/", label: "Home" },
   { to: "/plans", label: "Plans" },
-  { to: "/demo-work", label: "Demo Work" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

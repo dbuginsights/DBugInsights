@@ -72,7 +72,6 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2 text-sm font-semibold">
             <li><Link to="/" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-primary">Home</Link></li>
             <li><Link to="/plans" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-primary">Plans</Link></li>
-            <li><Link to="/demo-work" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-primary">Demo Work</Link></li>
             <li><Link to="/about" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-primary">About</Link></li>
             <li><Link to="/contact" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-primary">Contact</Link></li>
           </ul>
