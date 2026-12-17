@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import markUrl from "@/assets/dbuginsights-mark.svg";
+import logoUrl from "@/assets/dbuginsights-logo.svg";
 import { SITE_NAME } from "@/lib/site";
 
 const navItems = [
@@ -22,14 +22,14 @@ export function SiteHeader() {
           className="group flex shrink-0 items-center gap-3 transition-transform duration-200 hover:-translate-y-0.5"
           onClick={() => setOpen(false)}
         >
-          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] border-2 border-ink bg-card p-1 shadow-[3px_3px_0_0_var(--ink)] transition-shadow duration-200 group-hover:shadow-[4px_4px_0_0_var(--ink)] sm:size-12">
+          <span className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-card px-2.5 py-1 shadow-[3px_3px_0_0_var(--ink)] transition-shadow duration-200 group-hover:shadow-[4px_4px_0_0_var(--ink)] sm:h-12">
             <img
-              src={markUrl}
+              src={logoUrl}
               alt={`${SITE_NAME} logo`}
-              width={48}
-              height={48}
+              width={510}
+              height={320}
               fetchPriority="high"
-              className="size-full object-contain"
+              className="h-full w-auto object-contain"
             />
           </span>
           <span className="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">

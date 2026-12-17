@@ -9,11 +9,15 @@ import {
   websitePlans,
 } from "./site";
 
+export const ORGANIZATION_LOGO_URL = `${SITE_URL}/logo.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+
 interface PageHeadOptions {
   path: string;
   title: string;
   description: string;
   keywords?: string;
+  image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -27,6 +31,7 @@ export function buildPageHead({
   title,
   description,
   keywords,
+  image = DEFAULT_OG_IMAGE,
   jsonLd,
 }: PageHeadOptions) {
   const url = canonicalUrl(path);
@@ -46,9 +51,17 @@ export function buildPageHead({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: `${SITE_NAME} — Website Development & Social Media Management`,
+      },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { name: "twitter:image", content: image },
     ],
     links: [{ rel: "canonical", href: url }],
     scripts: schemas.map((schema) => ({
@@ -64,16 +77,35 @@ export function organizationJsonLd(): Record<string, unknown> {
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    alternateName: ["D Bug Insights", "D-Bug Insights", "DBug Insights", "dbuginsights"],
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: {
+      "@type": "ImageObject",
+      url: ORGANIZATION_LOGO_URL,
+      width: 512,
+      height: 512,
+    },
+    image: ORGANIZATION_LOGO_URL,
     description:
       "DBugInsights builds static, e-commerce, and custom websites and provides 30-day social media management packs for businesses in India.",
     telephone: PHONE_TEL,
     priceRange: "₹3,999 - ₹30,998",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "IN",
+    },
     areaServed: {
       "@type": "Country",
       name: "India",
     },
+    knowsAbout: [
+      "Website Development",
+      "Static Website Design",
+      "E-Commerce Website Development",
+      "Custom Web Development",
+      "Social Media Management",
+      "Instagram Content Management",
+    ],
     sameAs: [INSTAGRAM_URL],
     contactPoint: {
       "@type": "ContactPoint",
